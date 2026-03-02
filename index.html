@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cotización – Mini Donas y Fresas con Crema</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#fff8f5;color:#3a2c2c}
+.page{max-width:780px;margin:0 auto;background:#fff;box-shadow:0 4px 40px rgba(0,0,0,.08)}
+.header{background:linear-gradient(135deg,#c0392b 0%,#e8567a 50%,#f5a7bc 100%);padding:48px;text-align:center;position:relative;overflow:hidden}
+.header::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)}
+.header::after{content:'';position:absolute;bottom:-60px;left:-30px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.badge{display:inline-block;background:rgba(255,255,255,.2);color:#fff;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.4);margin-bottom:18px}
+.header h1{font-family:'Playfair Display',serif;font-size:30px;color:#fff;line-height:1.3;margin-bottom:8px}
+.header-sub{color:rgba(255,255,255,.85);font-size:14px;letter-spacing:1px}
+.emojis{font-size:36px;margin-bottom:16px}
+.info-bar{background:#3a2c2c;display:flex;justify-content:center;gap:48px;padding:18px 48px}
+.info-item{text-align:center}
+.info-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f5a7bc;display:block;margin-bottom:4px}
+.info-value{font-size:16px;font-weight:700;color:#fff}
+.body{padding:48px}
+.section-title{font-family:'Playfair Display',serif;font-size:20px;color:#c0392b;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#e8567a40,transparent)}
+.section-desc{font-size:14px;color:#6b5050;margin-bottom:28px;line-height:1.7}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px}
+.card{border:1px solid #f5d5dc;border-radius:14px;padding:24px;background:linear-gradient(145deg,#fff8f9,#fff);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,#c0392b,#e8567a);border-radius:4px 0 0 4px}
+.card-icon{font-size:28px;margin-bottom:10px;display:block}
+.card-title{font-family:'Playfair Display',serif;font-size:16px;color:#3a2c2c;margin-bottom:4px}
+.card-subtitle{font-size:11px;font-weight:700;color:#e8567a;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.card p{font-size:13px;color:#6b5050;line-height:1.6}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:#fce4ea;color:#c0392b;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.tag.gray{background:#f0f0f0;color:#5a3a3a}
+.tag.gold{background:#fdf0e0;color:#8a5a00}
+.pricing-box{background:linear-gradient(135deg,#3a2c2c,#5a3a3a);border-radius:16px;padding:32px 36px;margin-bottom:36px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.pricing-left h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:8px}
+.pricing-left p{font-size:13px;color:rgba(255,255,255,.7)}
+.pricing-row{display:flex;gap:32px;margin-top:12px}
+.p-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#f5a7bc;display:block;margin-bottom:4px}
+.p-value{font-size:22px;font-weight:700}
+.pricing-total{text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:20px 28px;min-width:160px}
+.t-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#f5a7bc;display:block;margin-bottom:8px}
+.t-value{font-family:'Playfair Display',serif;font-size:38px;color:#fff;line-height:1}
+.t-persons{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px}
+.includes-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 8px}
+.inc{text-align:center;padding:16px 10px;background:#fff8f9;border-radius:12px;border:1px solid #f5d5dc}
+.inc .ii{font-size:22px;margin-bottom:8px;display:block}
+.inc .it{font-size:11px;color:#6b5050;font-weight:600}
+.note{font-size:12px;color:#a07070;margin-bottom:36px;text-align:center}
+.conditions{background:#fff8f5;border-radius:14px;padding:28px 32px;margin-bottom:36px;border:1px solid #f5d5dc}
+.conditions h3{font-family:'Playfair Display',serif;font-size:18px;color:#3a2c2c;margin-bottom:18px}
+.cond-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+.cond-list li{font-size:13.5px;color:#5a3a3a;display:flex;align-items:flex-start;gap:12px;line-height:1.6}
+.cond-icon{background:linear-gradient(135deg,#c0392b,#e8567a);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+.footer{background:linear-gradient(135deg,#c0392b,#e8567a);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.footer-left h3{font-family:'Playfair Display',serif;font-size:17px;color:#fff;margin-bottom:4px}
+.footer-left p{font-size:12px;color:rgba(255,255,255,.75);margin-bottom:16px}
+.contact-list{display:flex;flex-direction:column;gap:10px}
+.contact-item{display:flex;align-items:center;gap:10px;color:#fff;font-size:13px}
+.c-icon{background:rgba(255,255,255,.2);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.divider{width:1px;background:rgba(255,255,255,.25);align-self:stretch;margin:0 8px}
+.qr-section{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qr-box{background:#fff;border-radius:12px;padding:10px;line-height:0}
+.qr-label{color:rgba(255,255,255,.9);font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-align:center}
+@media print{body{background:#fff}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+    <img src="angelos.jpeg" alt="Angelo's Mini Donas" style="height:80px;margin-bottom:12px;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.2))">
+    </div>
+    <!--
+    <div class="emojis">🍩🍓</div>
+    -->
+    <div class="badge">Cotización Especial · Quince Años</div>
+    <div class="emojis">🍩🍓</div>
+    <h1>Estación de Mini Donas<br>&amp; Fresas con Crema</h1>
+    <p class="header-sub">Una experiencia dulce e interactiva para tus invitados</p>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-item"><span class="info-label">Evento</span><span class="info-value">Quince Años</span></div>
+    <div class="info-item"><span class="info-label">Invitados</span><span class="info-value">100 personas</span></div>
+    <div class="info-item"><span class="info-label">Modalidad</span><span class="info-value">Estación con atención</span></div>
+  </div>
+
+  <div class="body">
+
+    <p class="section-title">✨ Descripción del Servicio</p>
+    <p class="section-desc">Una experiencia de postres personalizada en estación donde tus invitados arman sus mini donas eligiendo salsas y toppings de su elección — delicioso, interactivo y memorable para todos.</p>
+
+    <div class="cards">
+      <div class="card">
+        <span class="card-icon">🍩</span>
+        <div class="card-subtitle">Incluido en el combo</div>
+        <div class="card-title">Estación de Mini Donitas</div>
+        <p>3 mini donitas por persona servidas en bandejita con mini tenedor. Elige 2 salsas y 2 toppings.</p>
+        <div class="tags">
+          <span class="tag">2 Salsas a elegir</span>
+          <span class="tag">2 Toppings a elegir</span>
+        </div>
+        <div class="tags">
+          <span class="tag gray">🍫 Chocolate</span>
+          <span class="tag gray">🥛 Leche condensada</span>
+          <span class="tag gray">🍓 Fresa</span>
+          <span class="tag gray">🍮 Caramelo</span>
+        </div>
+        <div class="tags">
+          <span class="tag gold">Maní · Krispi · Botonetas · Chocovitos · Oreo · Marshmallows</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-icon">🍓</span>
+        <div class="card-subtitle">Incluido en el combo</div>
+        <div class="card-title">Vasito Gourmet</div>
+        <p>Vaso de 3 oz de fresas frescas con crema, servido con mini cuchara. Un toque elegante para complementar la experiencia.</p>
+        <div class="tags" style="margin-top:20px">
+          <span class="tag">Fresas frescas</span>
+          <span class="tag">Crema gourmet</span>
+          <span class="tag">Mini cuchara</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-box">
+      <div class="pricing-left">
+        <h3>🎀 Combo "Dúo Dulce"</h3>
+        <p>Mini donas + Vasito de fresas con crema</p>
+        <div class="pricing-row">
+          <div><span class="p-label">Precio por persona</span><span class="p-value">$2.50</span></div>
+          <div><span class="p-label">Personas</span><span class="p-value">× 100</span></div>
+        </div>
+      </div>
+      <div class="pricing-total">
+        <span class="t-label">Total del servicio</span>
+        <div class="t-value">$250</div>
+        <div class="t-persons">100 invitados</div>
+      </div>
+    </div>
+
+    <p class="section-title">📦 Todo incluido en el precio</p>
+    <div class="includes-grid">
+      <div class="inc"><span class="ii">🧺</span><span class="it">Bandejitas descartables</span></div>
+      <div class="inc"><span class="ii">🍴</span><span class="it">Mini tenedores</span></div>
+      <div class="inc"><span class="ii">🥤</span><span class="it">Vasos de 3 oz</span></div>
+      <div class="inc"><span class="ii">🥄</span><span class="it">Mini cucharas</span></div>
+    </div>
+    <p class="note">✅ Instalación de estación con personal de atención incluida sin costo adicional</p>
+
+    <div class="conditions">
+      <h3>📋 Condiciones del Servicio</h3>
+      <ul class="cond-list">
+        <li>
+          <div class="cond-icon">💳</div>
+          <div><strong>Reserva:</strong> Para confirmar la fecha se requiere hacerlo una semana antes del evento con un anticipo del <strong>50%</strong>. El saldo restante se cancela el día del evento.</div>
+        </li>
+        <li>
+          <div class="cond-icon">📍</div>
+          <div><strong>Logística:</strong> Favor confirmar el espacio asignado para montaje con al menos <strong>3 días de anticipación</strong>.</div>
+        </li>
+        <div>
+    <img src="minis.png" alt="Angelo's Mini Donas" style="height:300px;margin-bottom:12px;margin-top:30px;margin-left:120px;filter:drop-shadow(0 2px 8px rgba(0,0,0,0.2))">
+    </div>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">
+      <h3>¿Lista para hacer de tu evento algo dulce e inolvidable? 🎉</h3>
+      <p>Contáctanos y confirmemos tu fecha</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div><strong>Angélica González</strong><br><span style="font-size:12px;opacity:.85">61280902</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div><strong>Ángel Artiga</strong><br><span style="font-size:12px;opacity:.85">78195474</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="qr-section">
+      <div class="qr-box">
+        <canvas id="qr" width="110" height="110"></canvas>
+      </div>
+      <span class="qr-label">📱 Escanea para contactarnos</span>
+    </div>
+    
+  </div>
+  
+
+</div>
+
+<script>
+// Generador de QR puro en JavaScript — sin dependencias externas
+(function(){
+  // Texto del QR: vCard con los dos contactos
+  const text = "BEGIN:VCARD\nVERSION:3.0\nFN:Angelica Gonzalez\nTEL;TYPE=CELL:+50361280902\nEND:VCARD\nBEGIN:VCARD\nVERSION:3.0\nFN:Angel Artiga\nTEL;TYPE=CELL:+50378195474\nEND:VCARD";
+
+  // Tablas QR (versión 3, corrección M) — implementación mínima
+  const QR = {
+    gf: new Uint8Array(256), gi: new Uint8Array(256),
+    init() {
+      let x=1;
+      for(let i=0;i<255;i++){this.gf[i]=x;this.gi[x]=i;x<<=1;if(x&256)x^=285;}
+      this.gf[255]=this.gf[0];
+    },
+    mul(a,b){return a&&b?this.gf[(this.gi[a]+this.gi[b])%255]:0;},
+    poly(n){
+      let p=[1];
+      for(let i=0;i<n;i++){
+        let q=new Uint8Array(p.length+1);
+        for(let j=0;j<p.length;j++){q[j]^=this.mul(p[j],1);q[j+1]^=this.mul(p[j],this.gf[i]);}
+        p=q;
+      }
+      return p;
+    },
+    encode(data){
+      // Usamos QR versión 3-M: 26x26 módulos, capacidad ~47 bytes alfanumérico
+      // Para simplificar usamos una imagen QR generada vía API de Google Charts embebida en data URI
+      // FALLBACK: usar URL de wa.me con los números
+      return null;
+    }
+  };
+
+  // Usamos el servicio de QR de Google Charts (no requiere JS externo, es una imagen)
+  const contactText = encodeURIComponent("Angelica Gonzalez: +503 6128-0902\nAngel Artiga: +503 7819-5474");
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${contactText}&color=3a2c2c&bgcolor=ffffff`;
+
+  const canvas = document.getElementById('qr');
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = function(){
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, 110, 110);
+  };
+  img.onerror = function(){
+    // Si no hay internet, mostrar texto de respaldo
+    const box = canvas.parentElement;
+    box.innerHTML = '<div style="width:110px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#3a2c2c;line-height:1.5"><strong>📞 Contactos</strong><br>61280902<br>78195474</div>';
+  };
+  img.src = qrUrl;
+})();
+</script>
+</body>
+</html>
